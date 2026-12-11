@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <clipPath id="clip"><circle cx="250" cy="250" r="240"/></clipPath>
+
+    <filter id="blur-rim" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="blur-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+
+    <!-- donkere rand en lichte kern -->
+    <radialGradient id="body" cx="40%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.12"/>
+      <stop offset="0.6" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.3"/>
+    </radialGradient>
+
+    <!-- regenboograndjes: elke kleur komt van één kant -->
+    <linearGradient id="gMagenta" x1="0" y1="0" x2="0.5" y2="0">
+      <stop offset="0" stop-color="#ff00ff"/><stop offset="1" stop-color="#ff00ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gCyan" x1="1" y1="0" x2="0.5" y2="0">
+      <stop offset="0" stop-color="#00ffff"/><stop offset="1" stop-color="#00ffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="0.5">
+      <stop offset="0" stop-color="#0000ff"/><stop offset="1" stop-color="#0000ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gYellow" x1="0" y1="1" x2="0" y2="0.5">
+      <stop offset="0" stop-color="#ffff00"/><stop offset="1" stop-color="#ffff00" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- glans en kleurvlekken -->
+    <radialGradient id="shine1" cx="40%" cy="40%" r="30%">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.9"/>
+      <stop offset="0.8" stop-color="#fff" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shine2" cx="70%" cy="30%" r="10%">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tintGreen" cx="45%" cy="65%" r="20%">
+      <stop offset="0" stop-color="#00ff80" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#00ff80" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tintMagenta" cx="65%" cy="50%" r="12%">
+      <stop offset="0" stop-color="#ff00ff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#ff00ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g clip-path="url(#clip)">
+    <circle cx="250" cy="250" r="240" fill="url(#body)"/>
+
+    <g filter="url(#blur-rim)" opacity="0.85" fill="none" stroke-width="50">
+      <circle cx="250" cy="250" r="240" stroke="url(#gMagenta)"/>
+      <circle cx="250" cy="250" r="240" stroke="url(#gCyan)"/>
+      <circle cx="250" cy="250" r="240" stroke="url(#gBlue)"/>
+      <circle cx="250" cy="250" r="240" stroke="url(#gYellow)"/>
+    </g>
+
+    <circle cx="250" cy="250" r="240" fill="url(#tintGreen)"/>
+    <circle cx="250" cy="250" r="240" fill="url(#tintMagenta)"/>
+    <circle cx="250" cy="250" r="240" fill="url(#shine1)"/>
+    <circle cx="250" cy="250" r="240" fill="url(#shine2)"/>
+  </g>
+
+  <!-- dun lichtgroen randje -->
+  <circle cx="250" cy="250" r="238" fill="none" stroke="#00ff80" stroke-opacity="0.35" stroke-width="3" filter="url(#blur-soft)"/>
+</svg>

@@ -11,8 +11,12 @@ html {
         aspect-ratio: 1;
         top: 100%;
         left: calc(5% + random(0%, 90%));
-        animation: move random(25s, 32s) random(0s, 30s) forwards infinite linear;
+
         will-change: transform;
+
+        @media (prefers-reduced-motion: no-preference) {
+            animation: move random(25s, 32s) random(0s, 30s) forwards infinite linear;
+        }
     }
 
     @keyframes move {

@@ -4,27 +4,44 @@ html {
 
 img {
     position: fixed;
-    width: random(element-scoped, 0.25em, 10em);
-    height: random(element-scoped, 0.25em, 10em);
-    top: random(0%, 100%);
-    left: random(0%, 100%);
+    --maat:random(element-scoped, 25, 1000);
+
+    z-index: var(--maat);
+
+    width:calc( var(--maat) * .01em );
+
+    /* width: random(element-scoped, 0.25em, 10em); */
+    aspect-ratio:1;
+    /* height: random(element-scoped, 0.25em, 10em); */
+    /* top: random(0%, 100%); */
+    top: 100%;
+    left: calc(5% + random(0%, 90%) );
     opacity: 0;
-    animation: move random(25s, 32s) random(.0s, 25s) forwards infinite linear;
+    animation: move random(25s, 32s) random(0s, 25s) forwards infinite linear;
 }
 
 @keyframes move {
     0% {
         opacity: 1;
-        transform: translateY(100vh) rotate(random(-10deg, 100deg));
+        transform:
+            translateX(0%)
+            translateY(100vh) 
+            rotate(random(-10deg, 100deg));
     }
 
     95% {
-        transform: translateX(random(-100%, 100%)) translateY(random(-200vh, -300vh)) rotate(random(-10deg, 100deg));
+        transform: 
+            translateX(random(-100%, 100%)) 
+            translateY(random(-200vh, -300vh)) 
+            rotate(random(-10deg, 100deg));
         opacity: 1;
     }
 
     97% {
-        transform: translateX(random(-100%, 100%)) translateY(random(-200vh, -300vh)) rotate(random(-10deg, 100deg));
+        transform: 
+            translateX(random(-100%, 100%)) 
+            translateY(random(-200vh, -300vh)) 
+            rotate(random(-10deg, 100deg));
 
         opacity: 0;
 
@@ -32,7 +49,9 @@ img {
 
     100% {
         opacity: 0;
-        transform: translateY(200vh) rotate(random(-10deg, 100deg));
+        transform: 
+            translateY(200vh) 
+            rotate(random(-10deg, 100deg));
 
     }
 

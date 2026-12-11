@@ -5,85 +5,32 @@ html {
 img {
     position: fixed;
     --maat:random(element-scoped, 25, 1000);
-
     z-index: var(--maat);
-
     width:calc( var(--maat) * .01em );
-
-    /* width: random(element-scoped, 0.25em, 10em); */
     aspect-ratio:1;
-    /* height: random(element-scoped, 0.25em, 10em); */
-    /* top: random(0%, 100%); */
     top: 100%;
     left: calc(5% + random(0%, 90%) );
-    /* opacity: 0; */
     animation: move random(25s, 32s) random(0s, 30s) forwards infinite linear;
-
     will-change: transform;
-
-    /* rotate:random(-10deg, 100deg); */
 }
 
 @keyframes move {
     0% {
-        /* opacity: 1; */
 
-        /* translate: 
-            -50%
-            100vh
-            ; */
         transform:
             translateX(-50%) 
-            /* translateY(100vh)  */
             translateY(0vh)
             translateX(0%)
             rotate(random(-10deg, 100deg));
     }
 
     100% {
-        /* translate: 
-            calc(-50% + random(-100%, 100%))
-            random(-200vh, -300vh)
-            ; */
 
         transform: 
            translateX(-50%) 
-            /* translateY(random(-200vh, -300vh))  */
             translateY(calc(-100vh - var(--maat) * .01em ) )
              translateX(random(-100%, 100%)) 
             rotate(random(-10deg, 100deg));
-        /* opacity: 1; */
     }
-
-    /* 97% {
-
-        translate: 
-            calc(-50% + random(-100%, 100%))
-            random(-200vh, -300vh)
-            ; */
-        /* transform: 
-           translateX(-50%) 
-            translateY(random(-200vh, -300vh))
-             translateX(random(-100%, 100%))
-            rotate(random(-10deg, 100deg)); */
-
-        /* opacity: 0; */
-
-    /* } */
-
-    /* 100% {
-        translate: 
-            50%
-            -200vh
-            ; */
-
-        /* opacity: 0; */
-        /* transform: 
-            translateX(-50%) 
-            translateY(200vh) 
-            translateX(0%)
-            rotate(random(-10deg, 100deg)); */
-/*  */
-    /* } */
 
 }

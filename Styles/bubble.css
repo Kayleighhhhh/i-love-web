@@ -2,35 +2,31 @@ html {
     background: #f9b8e1;
 }
 
-img {
-    position: fixed;
-    --maat:random(element-scoped, 25, 1000);
-    z-index: var(--maat);
-    width:calc( var(--maat) * .01em );
-    aspect-ratio:1;
-    top: 100%;
-    left: calc(5% + random(0%, 90%) );
-    animation: move random(25s, 32s) random(0s, 30s) forwards infinite linear;
-    will-change: transform;
-}
-
-@keyframes move {
-    0% {
-
-        transform:
-            translateX(-50%) 
-            translateY(0vh)
-            translateX(0%)
-            rotate(random(-10deg, 100deg));
+@supports (width: random(1px, 2px)) {
+    img {
+        position: fixed;
+        --maat: random(element-scoped, 25, 1000);
+        z-index: var(--maat);
+        width: calc(var(--maat) * .01em);
+        aspect-ratio: 1;
+        top: 100%;
+        left: calc(5% + random(0%, 90%));
+        animation: move random(25s, 32s) random(0s, 30s) forwards infinite linear;
+        will-change: transform;
     }
 
-    100% {
+    @keyframes move {
+        0% {
 
-        transform: 
-           translateX(-50%) 
-            translateY(calc(-100vh - var(--maat) * .01em ) )
-             translateX(random(-100%, 100%)) 
-            rotate(random(-10deg, 100deg));
+            transform:
+                translateX(-50%) translateY(0vh) translateX(0%) rotate(random(-10deg, 100deg));
+        }
+
+        100% {
+
+            transform:
+                translateX(-50%) translateY(calc(-100vh - var(--maat) * .01em)) translateX(random(-100%, 100%)) rotate(random(-10deg, 100deg));
+        }
+
     }
-
 }
